@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="text-center mb-5">
+        <h1 class="display-5 fw-bold">გაათავისუფლე თარო, აღმოაჩინე ახალი ისტორია!</h1>
+        <p class="lead text-muted">მეორადი წიგნების გაცვლისა და ყიდვა-გაყიდვის პლატფორმა</p>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for book in books %}
+        <div class="col">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <span class="badge bg-primary mb-2">{{ book.category }}</span>
+                    <h5 class="card-title fw-bold">{{ book.title }}</h5>
+                    <p class="card-text text-muted">ავტორი: {{ book.author }}</p>
+                    <hr>
+                    <p class="small text-success">
+                        <i class="bi bi-arrow-left-right"></i> ეძებს: {{ book.target_book_title or 'სიმბოლურ ფასს' }}
+                    </p>
+                </div>
+                <div class="card-footer bg-transparent border-0 pb-3">
+                    <a href="#" class="btn btn-outline-dark w-100">დაუკავშირდი მფლობელს</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

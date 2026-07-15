@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .navbar-brand img {
+            transition: transform 0.2s;
+        }
+
+        .navbar-brand img:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm py-3">
+    <div class="container">
+        <a class="navbar-brand me-4" href="https://www.tbcacademy.ge" target="_blank">
+            <img src="https://images.eu.ctfassets.net/psnuheg7hu1m/2naQr5wRk6zwV8nxO2EgFf/debc16ae60c6dd82b8d83b74863a80dc/tbcge-logo.svg" alt="TBC Academy" height="38">
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link {% if request.endpoint == 'home' %}active{% endif %}"
+                       href="{{ url_for('home') }}">
+                        <i class="bi bi-house-door"></i> მთავარი
+                    </a>
+                </li>
+                {% if current_user.is_authenticated %}
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'add_book' %}active{% endif %}"
+                           href="{{ url_for('add_book') }}">
+                            <i class="bi bi-plus-circle"></i> წიგნის განთავსება
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.endpoint == 'check_matches' %}active{% endif %}"
+                           href="{{ url_for('check_matches') }}">
+                            <i class="bi bi-arrow-left-right"></i> გაცვლები
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+
+            <div class="d-flex align-items-center">
+                {% if current_user.is_authenticated %}
+                    {% if current_user.is_admin %}
+                        <a href="{{ url_for('admin_panel') }}" class="btn btn-outline-warning btn-sm me-3">
+                            <i class="bi bi-shield-lock"></i> ადმინ პანელი
+                        </a>
+                    {% endif %}
+                    <span class="text-light me-3 small">
+                        <i class="bi bi-person-circle"></i> {{ current_user.username }}
+                    </span>
+                    <a href="{{ url_for('logout') }}" class="btn btn-danger btn-sm">გამოსვლა</a>
+                {% else %}
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-sm me-2">ავტორიზაცია</a>
+                    <a href="{{ url_for('register') }}" class="btn btn-primary btn-sm">რეგისტრაცია</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert alert-{{ category if category != 'error' else 'danger' }} alert-dismissible fade show shadow-sm"
+                     role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+</div>
+
+<main class="py-4">
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+<footer class="bg-dark text-light py-4 mt-auto border-top border-secondary">
+    <div class="container text-center">
+        <p class="mb-1 small">&copy; 2026 წიგნის ბრუნვა - მეორადი წიგნების პლატფორმა </p>
+        <p class="text-muted mb-0" style="font-size: 0.8rem;">TBC Tech School X GeoLab ფინალური პროექტი </p>
+    </div>
+</footer>
+</html>

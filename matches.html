@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2 class="mb-4 fw-bold"><i class="bi bi-lightning text-warning"></i> ჭკვიანი თანხვედრები (Matches)</h2>
+<p class="text-muted mb-4">ჩვენი ალგორითმი ავტომატურად პოულობს იუზერებს, რომლებსაც აქვთ თქვენთვის სასურველი წიგნი და სურთ თქვენი წიგნი!</p>
+
+<div class="row row-cols-1 g-3">
+    {% for my_book, matched_book in matches %}
+    <div class="col">
+        <div class="card shadow-sm border-start border-success border-4 p-3">
+            <div class="row align-items-center text-center text-md-start">
+                <div class="col-md-5">
+                    <h5><strong>თქვენი წიგნი:</strong> {{ my_book.title }}</h5>
+                    <p class="text-muted mb-0">ეძებთ: {{ my_book.target_book_title }}</p>
+                </div>
+                <div class="col-md-2 text-center my-2 my-md-0">
+                    <span class="fs-3 text-success">🔄</span>
+                </div>
+                <div class="col-md-5">
+                    <h5><strong>ნაპოვნი წიგნი:</strong> {{ matched_book.title }}</h5>
+                    <p class="text-muted mb-1">მფლობელი: <strong>{{ matched_book.owner.username }}</strong></p>
+                    <button class="btn btn-success btn-sm">დაკავშირება</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col text-center py-5 bg-white rounded shadow-sm">
+        <p class="text-muted fs-5 mb-0">ამჟამად ორმხრივი თანხვედრა არ მოიძებნა.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
